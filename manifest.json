@@ -1,0 +1,28 @@
+{
+  "name": "KERNO",
+  "version": "3.5.1",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "usb/bootloader.bin",
+          "offset": 4096
+        },
+        {
+          "path": "usb/partitions.bin",
+          "offset": 32768
+        },
+        {
+          "path": "usb/boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "path": "kerno-3.5.1.bin",
+          "offset": 65536
+        }
+      ]
+    }
+  ]
+}

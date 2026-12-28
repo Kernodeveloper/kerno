@@ -1,0 +1,3 @@
+*.bin binary
+*.js -text
+*.json -text

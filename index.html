@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KERNO: карманная ИИ-камера</title>
+<meta name="description" content="KERNO фотографирует задачу или текст и пишет ответ на своём экране. Описание, демо и обновления.">
+<meta name="theme-color" content="#0f5a3b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="touch.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="home" href="#about" aria-label="KERNO, на главную"><img src="wolf.svg" alt=""><span>KERNO</span></a>
+  <nav class="tabs" aria-label="Разделы">
+    <a href="#about" data-tab="about">О KERNO</a>
+    <a href="#updates" data-tab="updates">Обновления</a>
+  </nav>
+</div></header>
+
+<main id="about">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Камера, которая отвечает</h1>
+      <p>Наведи KERNO на задачу или текст и нажми кнопку. Она снимет лист, спросит ИИ и напишет решение на своём экране.</p>
+      <p class="by">Собрали @missagecl и @bexulttt</p>
+    </div>
+    <div>
+      <div class="device">
+        <div class="oled"><canvas id="screen" width="128" height="64" role="img" aria-label="Экран KERNO"></canvas></div>
+        <div class="keys">
+          <button type="button" data-key="ok">Фото / OK</button>
+          <button type="button" data-key="back">Назад</button>
+          <button type="button" data-key="next">Вперёд</button>
+        </div>
+      </div>
+      <p class="hint" id="tip" aria-live="polite">Здесь работает настоящая программа KERNO, заготовлены только ответы ИИ. Зажми «Фото / OK», чтобы выйти в меню.</p>
+    </div>
+  </div></div>
+
+  <section class="part"><div class="wrap">
+    <h2>Как это работает</h2>
+    <ol class="steps">
+      <li><canvas width="128" height="64" data-still="cam" role="img" aria-label="Лист с задачами на экране"></canvas><h3>Наводишь</h3><p>На экране видно, что попадает в кадр: бумага белая, буквы чёрные. Можно включить вспышку.</p></li>
+      <li><canvas width="128" height="64" data-still="think" role="img" aria-label="Волк и слово Думаю"></canvas><h3>Ждёшь</h3><p>Фото уходит к ИИ через WiFi. Волк показывает, что сейчас происходит.</p></li>
+      <li><canvas width="128" height="64" data-still="answer" role="img" aria-label="Решение на экране"></canvas><h3>Читаешь</h3><p>Решение и ответ появляются прямо во время написания, листать можно кнопками.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="part"><div class="wrap can">
+    <h2>Что умеет</h2>
+    <dl>
+      <div><dt>Решает все задачи с листа</dt><dd>С ходом решения и ответом к каждой.</dd></div>
+      <div><dt>Читает и переводит</dt><dd>Русский, казахский и английский. Последний ответ можно перевести отдельно.</dd></div>
+      <div><dt>Отвечает на вопросы</dt><dd>Готовые из списка, набранные тремя кнопками или отправленные с телефона.</dd></div>
+      <div><dt>Два режима ИИ</dt><dd>Быстрый для обычных заданий, умный для сложных. Переключаются в меню.</dd></div>
+      <div><dt>Обновляется сама</dt><dd>Новая версия скачивается через любой WiFi.</dd></div>
+    </dl>
+  </div></section>
+
+  <section class="part"><div class="wrap can">
+    <h2>Что внутри</h2>
+    <dl>
+      <div><dt>ESP32-CAM</dt><dd>Плата с камерой, WiFi и процессором.</dd></div>
+      <div><dt>OLED 128×64</dt><dd>Маленький чёрно-белый экран.</dd></div>
+      <div><dt>Три кнопки и аккумулятор</dt><dd>Заряжается через Type-C.</dd></div>
+      <div><dt>Gemini</dt><dd>ИИ от Google. Нужен свой бесплатный API-ключ, он хранится только в самой KERNO.</dd></div>
+    </dl>
+  </div></section>
+</main>
+
+<main id="updates" hidden>
+  <div class="now"><div class="wrap">
+    <div><h1>Последняя версия</h1><p class="big" id="ver"></p></div>
+    <ul id="news"></ul>
+  </div></div>
+
+  <section class="part"><div class="wrap">
+    <h2>Как обновить</h2>
+    <div class="ways">
+      <div class="way">
+        <h3>На KERNO стоит 3.5 или новее</h3>
+        <ol><li>Подключи её к любому WiFi.</li><li>Открой «Настройки», затем «Есть обновления?».</li><li>Нажми OK и не выключай, пока идут проценты.</li></ol>
+        <p class="note">Настройки, сети WiFi и ключ останутся.</p>
+      </div>
+      <div class="way">
+        <h3>Стоит 3.4.2 или старее</h3>
+        <ol><li>Скачай файл. Он должен называться ровно firmware.bin.</li><li>На KERNO открой «Настройки», «Обновить прошивку» и страницу по коду с экрана.</li><li>Выбери скачанный файл.</li></ol>
+        <a class="btn" id="file" download="firmware.bin">Скачать файл</a>
+      </div>
+      <div class="way first">
+        <h3>Новая плата или KERNO не включается</h3>
+        <ol>
+          <li>Открой эту страницу на компьютере в Chrome или Edge.</li>
+          <li>Подключи ESP32-CAM по USB через программатор.</li>
+          <li>Нажми кнопку ниже и выбери порт. Пока идёт установка, кнопки KERNO не трогай.</li>
+          <li>Окно установки на английском: Install, затем Next. Галочка Erase device сотрёт настройки, для своей KERNO её не ставь.</li>
+          <li>После установки выбери WiFi на KERNO, открой «Телефон» и впиши свой API-ключ Gemini.</li>
+        </ol>
+        <div style="margin-top:20px">
+          <esp-web-install-button id="usb" manifest="manifest.json" hidden><button slot="activate" class="btn" style="background:#ffb52e;color:#0a2a1d">Установить по USB</button></esp-web-install-button>
+          <p id="nousb">Этот браузер не умеет ставить по USB. Открой страницу на компьютере в Chrome или Edge.</p>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="part"><div class="wrap"><h2>История версий</h2><div class="log" id="log"></div></div></section>
+</main>
+
+<footer><div class="wrap">KERNO, самодельная ИИ-камера. ИИ может ошибаться, проверяй важное.</div></footer>
+<script src="versions.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
